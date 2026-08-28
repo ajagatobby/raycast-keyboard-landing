@@ -3,6 +3,8 @@
 A replication of the navbar and hero from [raycast.com/keyboard](https://www.raycast.com/keyboard),
 including the interactive 3D keyboard.
 
+**Live: <https://raycast-keyboard-landing.mecurylab.workers.dev>** — click a key.
+
 > **A study replication, not affiliated with Raycast or NuPhy.** Built to
 > understand how the interactive keyboard works. The 3D model, textures and
 > switch recordings under `public/` are Raycast's own production assets and
@@ -13,6 +15,7 @@ including the interactive 3D keyboard.
 npm install
 npm run dev      # http://localhost:5173
 npm run build && npm run preview
+npm run deploy   # build + ship to Cloudflare Workers
 ```
 
 ## Try it
