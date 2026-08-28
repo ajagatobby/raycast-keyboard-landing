@@ -1,0 +1,249 @@
+/*
+ * < 880px   collapsed bar with a hamburger; the menu expands the bar itself
+ * >= 880px  horizontal bar, logo mark only, "Log in" button
+ * >= 1064px full wordmark and the "Download" button
+ */
+
+.container {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 16px 0;
+  overscroll-behavior: contain;
+  transform: translateX(-50%);
+}
+
+.navbar {
+  display: grid;
+  grid-template-rows: 24px auto;
+  grid-template-columns: 1fr;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--navbar-width);
+  height: 58px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  background: linear-gradient(
+    137deg,
+    rgba(17, 18, 20, 0.75) 4.87%,
+    rgba(12, 13, 15, 0.9) 75.88%
+  );
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  transition: height 0.3s, transform 0.3s;
+  will-change: height, transform;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Keeps the anchor from becoming a flex item between the row and the logo. */
+.logoContainer > a {
+  display: contents;
+}
+
+.logoFull,
+.logoMark {
+  height: 24px;
+  width: auto;
+  transition: transform 0.2s;
+}
+
+.logoMark {
+  display: none;
+}
+
+.logoFull:hover,
+.logoMark:hover {
+  transform: scale(1.05);
+}
+
+.navToggle {
+  position: relative;
+  width: 24px;
+  height: 16px;
+  cursor: pointer;
+  transition: transform 0.5s, opacity 0.3s;
+  will-change: transform;
+}
+
+.navToggleLine {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translate(-50%, -50%);
+  transition: transform 0.5s, opacity 0.25s;
+}
+
+.navToggleLine:nth-child(1) { top: 10%; }
+.navToggleLine:nth-child(2) { top: 50%; }
+.navToggleLine:nth-child(3) { top: 90%; }
+
+.container.menuOpen {
+  min-height: 100vh;
+  max-height: 100vh;
+  padding-bottom: 24px;
+  overflow-y: auto;
+}
+
+.menuOpen .navToggle {
+  transform: rotate(180deg);
+}
+
+.menuOpen .navToggleLine:nth-child(1) {
+  top: 50%;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+.menuOpen .navToggleLine:nth-child(2) {
+  top: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.menuOpen .navToggleLine:nth-child(3) {
+  top: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 48px 0 32px;
+}
+
+.navLink {
+  display: block;
+  padding: 12px 8px;
+  border-radius: 6px;
+  color: var(--nav-link);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  transition: color 0.2s ease-in-out;
+}
+
+.navLink:hover {
+  color: #fff;
+}
+
+.secondary {
+  display: flex;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.signedOutWide {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.signedOutWide .downloadButton {
+  display: none;
+}
+
+.signedOutMedium {
+  display: none;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 76px;
+    padding: 16px 32px;
+    overflow: visible;
+  }
+
+  .logoContainer {
+    position: absolute;
+    top: 50%;
+    left: 32px;
+    justify-content: center;
+    width: auto;
+    transform: translateY(-50%);
+  }
+
+  .logoMark {
+    display: block;
+  }
+
+  .logoFull,
+  .navToggle {
+    display: none;
+  }
+
+  .navigation {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .secondary {
+    position: absolute;
+    top: 50%;
+    right: 32px;
+    align-items: center;
+    height: 100%;
+    padding: 0;
+    border-top: none;
+    transform: translateY(-50%);
+  }
+
+  .signedOutWide {
+    display: none;
+  }
+
+  .signedOutMedium {
+    display: flex;
+  }
+}
+
+@media (min-width: 1064px) {
+  .logoFull {
+    display: block;
+  }
+
+  .logoMark {
+    display: none;
+  }
+
+  .signedOutWide {
+    display: flex;
+  }
+
+  .signedOutWide .downloadButton {
+    display: flex;
+  }
+
+  .signedOutMedium {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navToggle,
+  .navToggleLine {
+    transition: none;
+  }
+}

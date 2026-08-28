@@ -1,0 +1,26 @@
+This project is a non-commercial study replication of the navbar and hero
+section of https://www.raycast.com/keyboard, built to understand how the
+interactive 3D keyboard is put together.
+
+It is not affiliated with, endorsed by, or sponsored by Raycast or NuPhy.
+
+The following files under public/ are Raycast's own production assets, served
+from raycast.com and reused here unmodified (or re-encoded without change to
+their content) so the replication is faithful:
+
+    public/models/keyboard.glb
+    public/textures/base.jpg
+    public/textures/rgb.jpg
+    public/audio/switches.ogg
+    public/audio/switches.mp3
+    public/images/scene-bg.webp
+    public/images/keyboard-static.webp
+
+Those assets, along with the Raycast name, logo and wordmark, remain the
+property of their respective owners and are not covered by this repository's
+license. They are included for reference and study only.
+
+If you own this artwork and would like it removed, open an issue and it will
+be taken down promptly.
+
+The original code in src/ is MIT licensed. See LICENSE.

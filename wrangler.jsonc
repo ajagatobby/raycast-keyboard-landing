@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "raycast-keyboard-landing",
+  "compatibility_date": "2026-08-29",
+  // Static-only Worker: no `main`, the asset worker serves dist/ directly.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

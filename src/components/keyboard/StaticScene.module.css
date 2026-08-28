@@ -1,0 +1,25 @@
+.staticScene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.bg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 0;
+  width: 100%;
+  max-width: 1200px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.keyboard {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
